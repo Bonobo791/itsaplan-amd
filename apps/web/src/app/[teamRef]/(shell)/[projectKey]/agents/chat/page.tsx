@@ -1,4 +1,4 @@
-import { redirect } from 'next/navigation';
+import { permanentRedirect } from 'next/navigation';
 import { aiTeamPath, projectRefOf } from '@/utils/paths';
 import { AI_TEAM_SECTIONS } from '@/utils/settingsSections';
 
@@ -10,5 +10,5 @@ export default async function Page({
   params: Promise<{ teamRef: string; projectKey: string }>;
 }) {
   const { teamRef, projectKey } = await params;
-  redirect(aiTeamPath(projectRefOf(teamRef, projectKey), AI_TEAM_SECTIONS[0].slug));
+  permanentRedirect(aiTeamPath(projectRefOf(teamRef, projectKey), AI_TEAM_SECTIONS[0].slug));
 }
