@@ -41,6 +41,20 @@ const nextConfig: NextConfig = {
       headers: [{ key: 'X-Frame-Options', value: 'DENY' }],
     },
   ],
+  // Sent before rendering starts, so a loading.tsx cannot turn the 308 into a 200.
+  redirects: async () => [
+    { source: '/god', destination: '/god/users', permanent: true },
+    {
+      source: '/account/teams/:teamId/:section*',
+      destination: '/:teamId/settings/:section*',
+      permanent: true,
+    },
+    {
+      source: '/:teamRef/:projectKey/agents/chat',
+      destination: '/:teamRef/:projectKey/agents/queue',
+      permanent: true,
+    },
+  ],
   // Monorepo: include the repo root in file tracing for standalone.
   outputFileTracingRoot: tracingRoot,
   // isomorphic-dompurify loads jsdom on the server, and jsdom reads its own data
