@@ -25,6 +25,13 @@ Before you change files in an app or package, read its `AGENTS.md`: `apps/api`, 
   on layout or styling. Change or delete a comment in the same edit as its code. Full rules are
   in the `tidy` skill.
 
+## Tests
+
+Test core mechanics, not scenarios. Test each mechanic in isolation with invariants (rules that
+always hold) and metamorphic properties (change one input, check the direction of the result) over
+generated inputs. Never assert on one named scenario, date, seed or exact outcome. Every test must
+fail when its mechanic is broken.
+
 ## When the work is done
 
 Run on the new code, in this order, without being asked: `tidy`, `code-review`, `security-audit`.
